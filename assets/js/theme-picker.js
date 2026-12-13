@@ -90,3 +90,9 @@ window.addEventListener('pageshow', (event) => {
   }
   closePicker();
 });
+
+window.addEventListener('storage', (event) => {
+  if ((event.key === storageKey || event.key === null) && event.storageArea === localStorage) {
+    applyTheme(event.newValue);
+  }
+});
