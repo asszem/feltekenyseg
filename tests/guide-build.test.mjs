@@ -184,11 +184,17 @@ test('My Answers filters cover every answer field', async () => {
 test('the guide renders an icon and semantic type for each card family', async () => {
   for (const [type, route] of Object.entries({
     information: 'understanding', reflection: 'exercises', exercise: 'exercises',
-    resource: 'resources', site: 'about',
+    resource: 'resources', site: 'privacy',
   })) {
     const page = await read(`dist/${route}/index.html`);
     assert.match(page, new RegExp(`data-card-type="${type}"[^>]*>[\\s\\S]*?class="card-icon" aria-hidden="true"`));
   }
+});
+
+test('the About card displays its portrait with an icon-free heading', async () => {
+  const page = await read('dist/about/index.html');
+  assert.match(page, /<section id="about" data-card-type="site">\s*<h1>Rólam<\/h1>/);
+  assert.match(page, /<div class="about-intro">\s*<img[^>]+>\s*<div>/);
 });
 
 test('understanding topics render one fully linked recommendation per category', async () => {

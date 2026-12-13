@@ -96,7 +96,7 @@ for (const page of pages) {
   if (page.id !== home) {
     page.section = page.section.replace(/<(\/?)h([2-5])\b/g, (_, slash, level) => `<${slash}h${Number(level) - 1}`);
   }
-  if (page.section.startsWith(`<section id="${page.id}" data-card-type="site">`)) {
+  if (page.id !== 'about' && page.section.startsWith(`<section id="${page.id}" data-card-type="site">`)) {
     page.section = page.section.replace('<h1>', '<h1><span class="card-icon" aria-hidden="true"></span>');
   }
   const render = content.get(page.id);
