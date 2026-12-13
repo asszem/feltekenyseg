@@ -39,7 +39,7 @@
 }
 
 :root[data-theme="sand"], .theme-swatch[data-theme="sand"] {
-  color-scheme: light;
+  color-scheme: only light;
   --bg: #f5ede1;
   --surface: #fff9f0;
   --raised: #ecddcd;
@@ -79,9 +79,9 @@
 }
 
 :root[data-theme="sky"], .theme-swatch[data-theme="sky"] {
-  color-scheme: light;
+  color-scheme: only light;
   --bg: #fff;
-  --surface: #f8fafc;
+  --surface: #fff;
   --raised: #edf3f7;
   --border: #bdcbd9;
   --control-border: #687e93;
@@ -99,13 +99,13 @@
   --sage-edge: #4f7968;
   --blue-card: #fff;
   --blue-edge: #547a9c;
-  --technique-card: #f5f9fa;
+  --technique-card: #fff;
   --technique-edge: #457782;
   --plum-card: #fff;
   --plum-edge: #7a6491;
   --polyamory-card: #fff;
   --polyamory-edge: #a36363;
-  --chapter-card: #f6f9fc;
+  --chapter-card: #fff;
   --chapter-card-hover: #edf4fa;
   --chapter-edge: #859cb7;
   --chapter-tint: #8baacb;
@@ -119,44 +119,43 @@
 }
 
 :root[data-theme="lavender"], .theme-swatch[data-theme="lavender"] {
-  color-scheme: light;
-  --bg: #faf4fc;
-  --surface: #fdf9fe;
-  --header-surface: #efe3f6;
-  --raised: #f2eaf7;
-  --border: #ded2e5;
-  --control-border: #81698b;
-  --ink: #33243b;
-  --muted: #60506b;
-  --accent: #74387f;
-  --accent-strong: #4b2455;
-  --accent-ink: #fff8ff;
-  --focus: #365e67;
-  --warning: #764610;
-  --warning-surface: #fbf3e3;
-  --danger: #8d3452;
-  --danger-surface: #f7e2eb;
-  --sage-card: #f1f5ef;
-  --sage-edge: #5b775c;
-  --blue-card: #efebf9;
-  --blue-edge: #626f98;
-  --technique-card: #edf6f5;
-  --technique-edge: #487677;
-  --plum-card: #f1e4f7;
-  --plum-edge: #876099;
-  --polyamory-card: #f8e9f1;
-  --polyamory-edge: #9c617d;
-  --chapter-card: #faf2fc;
-  --chapter-card-hover: #eddef3;
-  --chapter-edge: #a788b4;
-  --chapter-tint: #bf96ce;
-  --chapter-highlight: #80518f;
-  --chapter-label: #65386f;
-  --resource-card: #faf4e9;
-  --resource-edge: #857145;
-  --placeholder-ink: #685772;
-  --menu-shadow: rgb(62 32 78 / 18%);
-  --wordmark-filter: brightness(.7);
+  color-scheme: only dark;
+  --bg: #1b1524;
+  --surface: #251d30;
+  --raised: #342741;
+  --border: #51425f;
+  --control-border: #9c87a9;
+  --ink: #f7effa;
+  --muted: #d3c4dd;
+  --accent: #e4bdf5;
+  --accent-strong: #d2a4e7;
+  --accent-ink: #25152e;
+  --focus: #f1c48b;
+  --warning: #f1cc8b;
+  --warning-surface: #362a20;
+  --danger: #f8b5c8;
+  --danger-surface: #39232f;
+  --sage-card: #28332e;
+  --sage-edge: #89b6a2;
+  --blue-card: #283143;
+  --blue-edge: #93aed7;
+  --technique-card: #23383d;
+  --technique-edge: #8ac5c7;
+  --plum-card: #3a2846;
+  --plum-edge: #b893cd;
+  --polyamory-card: #402931;
+  --polyamory-edge: #d79bab;
+  --chapter-card: #291f38;
+  --chapter-card-hover: #342545;
+  --chapter-edge: #765a88;
+  --chapter-tint: #a76ac4;
+  --chapter-highlight: #dfabf6;
+  --chapter-label: #efd2f9;
+  --resource-card: #352a23;
+  --resource-edge: #d7b583;
+  --placeholder-ink: #baabca;
+  --menu-shadow: rgb(0 0 0 / 40%);
+  --wordmark-filter: none;
 }
 
 :root {

@@ -161,6 +161,8 @@
   inset: calc(100% + var(--space-xs)) 0 auto auto;
   inline-size: max-content;
   max-inline-size: 100%;
+  max-block-size: calc(100dvh - var(--header-offset) - 2 * var(--space-xs));
+  overflow: auto;
   display: grid;
   gap: .25rem;
   padding: .375rem;
@@ -168,6 +170,23 @@
   border-radius: var(--radius);
   background: var(--surface);
   box-shadow: 0 .4rem 1.2rem var(--menu-shadow);
+}
+
+.theme-group {
+  display: grid;
+  gap: .25rem;
+}
+
+.theme-group + .theme-group {
+  border-block-start: 1px solid var(--border);
+  padding-block-start: .25rem;
+}
+
+.theme-group-label {
+  padding-inline: .75rem;
+  color: var(--muted);
+  font-size: .75rem;
+  font-weight: 650;
 }
 
 .theme-option {

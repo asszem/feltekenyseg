@@ -14,12 +14,17 @@ test('home and chapter headers render all four theme choices and load the select
     assert.ok(picker, path);
     assert.doesNotMatch(attributes, /\bhidden\b/, path);
     assert.match(picker, /<summary aria-label="Színtéma">/);
+    const groups = [...picker.matchAll(/role="group" aria-labelledby="([^"]+)">\s*<span id="\1" class="theme-group-label">([^<]+)<\/span>([\s\S]*?)<\/div>/g)];
+    assert.deepEqual(groups.map(([, , label, options]) => [
+      label,
+      [...options.matchAll(/data-theme-option="([^"]+)"/g)].map(([, theme]) => theme),
+    ]), [['Sötét témák', ['green', 'lavender']], ['Világos témák', ['sand', 'sky']]]);
     const options = [...picker.matchAll(/data-theme-option="([^"]*)" aria-pressed="(true|false)"/g)];
     assert.deepEqual(options.map(([, theme, pressed]) => [theme, pressed]), [
       ['green', 'true'],
+      ['lavender', 'false'],
       ['sand', 'false'],
       ['sky', 'false'],
-      ['lavender', 'false'],
     ]);
     assert.ok(page.includes(`href="${assetsPrefix}assets/css/header.css"`), path);
     assert.ok(page.includes(`src="${assetsPrefix}assets/js/theme-picker.js"`), path);

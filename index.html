@@ -72,18 +72,24 @@
           <span class="theme-picker-label">{{themeSelector}}</span>
         </summary>
         <div class="theme-menu">
-          <button type="button" class="theme-option" data-theme-option="green" aria-pressed="true">
-            <span class="theme-swatch" data-theme="green" aria-hidden="true"></span>{{themeGreen}}
-          </button>
-          <button type="button" class="theme-option" data-theme-option="sand" aria-pressed="false">
-            <span class="theme-swatch" data-theme="sand" aria-hidden="true"></span>{{themeSand}}
-          </button>
-          <button type="button" class="theme-option" data-theme-option="sky" aria-pressed="false">
-            <span class="theme-swatch" data-theme="sky" aria-hidden="true"></span>{{themeSky}}
-          </button>
-          <button type="button" class="theme-option" data-theme-option="lavender" aria-pressed="false">
-            <span class="theme-swatch" data-theme="lavender" aria-hidden="true"></span>{{themeLavender}}
-          </button>
+          <div class="theme-group" role="group" aria-labelledby="theme-dark-label">
+            <span id="theme-dark-label" class="theme-group-label">{{themeDarkGroup}}</span>
+            <button type="button" class="theme-option" data-theme-option="green" aria-pressed="true">
+              <span class="theme-swatch" data-theme="green" aria-hidden="true"></span>{{themeGreen}}
+            </button>
+            <button type="button" class="theme-option" data-theme-option="lavender" aria-pressed="false">
+              <span class="theme-swatch" data-theme="lavender" aria-hidden="true"></span>{{themeLavender}}
+            </button>
+          </div>
+          <div class="theme-group" role="group" aria-labelledby="theme-light-label">
+            <span id="theme-light-label" class="theme-group-label">{{themeLightGroup}}</span>
+            <button type="button" class="theme-option" data-theme-option="sand" aria-pressed="false">
+              <span class="theme-swatch" data-theme="sand" aria-hidden="true"></span>{{themeSand}}
+            </button>
+            <button type="button" class="theme-option" data-theme-option="sky" aria-pressed="false">
+              <span class="theme-swatch" data-theme="sky" aria-hidden="true"></span>{{themeSky}}
+            </button>
+          </div>
         </div>
       </details>
       <script>
