@@ -87,7 +87,7 @@ A „Vissza” gomb a hetedik lépésben is maradjon elérhető. Ne követelj me
 
 ## 6. Technikai megvalósítás
 
-- [ ] A lépések tartalma legyen konfigurációvezérelt, például `content/emotional-first-aid.json` fájlban, stabil azonosítókkal, címekkel és bekezdésekkel. Igazodj a repository aktuális konfigurációs konvencióihoz.
+- [ ] A lépések tartalma legyen konfigurációvezérelt, például `content/personal-guide/emotional-first-aid.json` fájlban, stabil azonosítókkal, címekkel és bekezdésekkel. Igazodj a repository aktuális konfigurációs konvencióihoz.
 - [ ] A meglévő statikus build folyamat generálja le mind a hét lépés szemantikus HTML-tartalmát.
 - [ ] JavaScript nélkül minden lépés sorrendben olvasható legyen, a záró útmutatással és a továbblépési linkkel együtt.
 - [ ] A JavaScript csak sikeres inicializálás után kapcsolja be az egylépéses nézetet. Külön modulban kezeld, például `assets/js/emotional-first-aid.js`.

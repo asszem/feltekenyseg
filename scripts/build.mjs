@@ -10,19 +10,20 @@ const root = new URL('../', import.meta.url);
 const output = new URL('dist/', root);
 const sectionsDirectory = new URL('src/sections/', root);
 const read = (file) => readFile(file, 'utf8');
-const loadData = async (name) => JSON.parse(await read(new URL(`content/${name}.json`, root)));
+const contentDirectory = 'content/';
+const loadData = async (name) => JSON.parse(await read(new URL(`${contentDirectory}${name}.json`, root)));
 
-async function loadContentTemplate(source, content, name) {
+async function loadContentTemplate(source, name, contentPath) {
   const [template, values] = await Promise.all([
     read(new URL(`src/${source}/${name}.html`, root)),
-    loadData(`${content}/${name}`),
+    loadData(contentPath),
   ]);
   if (!values || typeof values !== 'object' || Array.isArray(values)) {
-    throw new Error(`Expected an object in content/${content}/${name}.json`);
+    throw new Error(`Expected an object in ${contentDirectory}${contentPath}.json`);
   }
   return template.replace(/\{\{([\w.-]+)\}\}/g, (_, key) => {
     if (!Object.hasOwn(values, key) || typeof values[key] !== 'string') {
-      throw new Error(`Missing text for "${key}" in content/${content}/${name}.json`);
+      throw new Error(`Missing text for "${key}" in ${contentDirectory}${contentPath}.json`);
     }
     const render = /(?:^|\.)(?:(?:paragraph|item)-\d+|introduction)$/.test(key) ? renderInlineMarkdown : escape;
     return render(values[key]);
@@ -30,16 +31,19 @@ async function loadContentTemplate(source, content, name) {
 }
 
 const files = (await readdir(sectionsDirectory)).filter((file) => file.endsWith('.html')).sort();
-const sections = await Promise.all(files.map((file) => loadContentTemplate('sections', 'pages', file.slice(0, -5))));
+const sections = await Promise.all(files.map((file) => {
+  const name = file.slice(0, -5);
+  return loadContentTemplate('sections', name, `${name.replace(/^\d+-/, '')}/page`);
+}));
 const template = await read(new URL('index.html', root));
 const [exerciseRecords, questions, resources, steps, copy, firstAid, recommendations] = await Promise.all([
-  loadData('exercises'), loadData('questions'), loadData('resources'), loadData('journey'), loadData('site-copy'),
-  loadData('emotional-first-aid'),
-  loadData('understanding-recommendations'),
+  loadData('exercises/exercises'), loadData('reflection/questions'), loadData('resources/resources'), loadData('journey'), loadData('shared-site-content'),
+  loadData('personal-guide/emotional-first-aid'),
+  loadData('understanding/understanding-recommendations'),
 ]);
 const exercises = await Promise.all(exerciseRecords.map(async (exercise) => {
   if (!/^[a-z0-9-]+$/.test(exercise.id)) throw new Error(`Invalid exercise ID: ${exercise.id}`);
-  const body = await loadContentTemplate('exercise-bodies', 'exercise-bodies', exercise.id);
+  const body = await loadContentTemplate('exercise-bodies', exercise.id, `exercises/bodies/${exercise.id}`);
   return { ...exercise, body: body.replace(/\r?\n$/, '') };
 }));
 const understandingIndex = sections.findIndex((section) => section.startsWith('<section id="understanding">'));

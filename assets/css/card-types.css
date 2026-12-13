@@ -55,6 +55,8 @@ main > section[data-card-type="site"] {
 .about-intro > img {
   inline-size: 7rem;
   block-size: 7rem;
+  object-fit: cover;
+  object-position: center top;
   border-radius: 50%;
 }
 

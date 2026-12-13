@@ -44,7 +44,7 @@ Apply the replacement to:
 
 ## 2. Homepage
 
-**File:** `content/pages/01-home.json`
+**File:** `content/home/page.json`
 
 ### 2.1. Main pathway button
 
@@ -88,7 +88,7 @@ The link should still point to `#when-partner-is-jealous`.
 
 ## 3. Partner guide: title and introduction
 
-**File:** `content/pages/04-partner-guide.json`
+**File:** `content/partner-guide/page.json`
 
 ### 3.1. Section heading
 
@@ -126,7 +126,7 @@ The wording should make the situation clear without suggesting that jealousy its
 
 ## 4. Partner guide: section headings and list labels
 
-**File:** `content/pages/04-partner-guide.json`
+**File:** `content/partner-guide/page.json`
 
 Apply these wording changes:
 
@@ -146,7 +146,7 @@ Review the surrounding sentences after changing the headings so the whole sectio
 
 ## 5. Partner guide: exercise link
 
-**File:** `content/pages/04-partner-guide.json`
+**File:** `content/partner-guide/page.json`
 
 Find the related link currently pointing to `#partner-jealous`:
 
@@ -166,7 +166,7 @@ Keep `href="#partner-jealous"` unchanged. The destination is the practical exerc
 
 ## 6. Partner guide: controlling behaviour warning
 
-**File:** `content/pages/04-partner-guide.json`
+**File:** `content/partner-guide/page.json`
 
 ### 6.1. Warning heading
 
@@ -204,7 +204,7 @@ Keep the destination unchanged.
 
 ## 7. Exercise data
 
-**File:** `content/exercises.json`
+**File:** `content/exercises/exercises.json`
 
 The existing exercise record already uses the title:
 

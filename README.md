@@ -13,20 +13,20 @@ provides editorial background.
 
 | File or folder | What to edit |
 |---|---|
-| `content/pages/*.json` | Page titles, introductions, cards, warnings, and embedded questions. Start with `10-about.json` for the **Rólam** page |
-| `content/exercise-bodies/*.json` | Exercise instructions, examples, and sorting cards, one file per exercise |
-| `content/exercises.json` | Exercise titles, durations, prompts, sample answers, and related links |
-| `content/emotional-first-aid.json` | First-aid introduction, seven guided steps, and check-in labels |
-| `content/questions.json` | Standalone self-knowledge question groups and sample answers |
-| `content/resources.json` | Resource titles, descriptions, and URLs |
-| `content/understanding-recommendations.json` | One resource, support card, exercise, and relationship technique ID per understanding topic |
+| `content/*/page.json` | Page titles, introductions, cards, warnings, and embedded questions. Start with `content/about/page.json` for the **Rólam** page |
+| `content/exercises/bodies/*.json` | Exercise instructions, examples, and sorting cards, one file per exercise |
+| `content/exercises/exercises.json` | Exercise titles, durations, prompts, sample answers, and related links |
+| `content/personal-guide/emotional-first-aid.json` | First-aid introduction, seven guided steps, and check-in labels |
+| `content/reflection/questions.json` | Standalone self-knowledge question groups and sample answers |
+| `content/resources/resources.json` | Resource titles, descriptions, and URLs |
+| `content/understanding/understanding-recommendations.json` | One resource, support card, exercise, and relationship technique ID per understanding topic |
 | `content/journey.json` | Header labels and guide chapter order |
-| `content/site-copy.json` | Header and footer text, update date, metadata, buttons, status messages, and accessible labels |
+| `content/shared-site-content.json` | Header and footer text, update date, metadata, buttons, status messages, and accessible labels |
 
 Edit the JSON values. Keep the keys, existing IDs, question order, and tokens
 such as `{answered}` and `{total}`. Pair each prompt with a sample answer in
-the same position. Some passages have separate values for emphasized words or
-links. The HTML templates in `src/` control those placements.
+the same position. Keep inline emphasis within its paragraph or list item
+where possible. The HTML templates in `src/` place links and shared labels.
 
 For each understanding topic, set one ID per recommendation category. The
 build looks up the current titles and destinations and rejects missing or
@@ -40,7 +40,7 @@ example, `"Első sor.\nEz **fontos**, ez pedig *hangsúlyos*."` displays on two
 lines. Use `\n\n` for a blank line within the same block. HTML tags in content
 are displayed as text.
 
-Set `siteUrl` in `content/site-copy.json` to the public base URL, including its
+Set `siteUrl` in `content/shared-site-content.json` to the public base URL, including its
 trailing slash. The QR presentation page, page metadata, and export footers
 use this value. Set `exportFooterTitle` in the same file to edit the title
 shown above the URL in HTML downloads and printouts.
@@ -60,12 +60,8 @@ Follow the run in the repository's Actions tab.
 
 Before each publication, recheck the resource links and the audience, hours,
 and contact channels for the support providers against their official pages.
-Update the displayed footer date in `content/site-copy.json`. The last source review was
+Update the displayed footer date in `content/shared-site-content.json`. The last source review was
 December 10, 2026. All public HTTPS links returned HTTP 200 on that date.
-
-The Hungarian imprint in `content/pages/11-imprint.json` contains the contact
-details approved by the site owner. The deployment workflow checks that the
-imprint fragment exists before publishing.
 
 ## Guide flow and saved exercise answers
 

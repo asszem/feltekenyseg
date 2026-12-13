@@ -20,27 +20,27 @@
       "id": "notice-breath",
       "title": "Figyeld a légzésedet",
       "paragraphs": [
+        "**Helyezkedj el kényelmesen.**",
         "Figyeld meg, ahogy be- és kiáramlik a levegő.",
         "Ha jólesik, lélegezz egy kicsit lassabban, és engedd, hogy a kilégzés valamivel hosszabb legyen. Ne erőltesd. Maradj így néhány légzés erejéig.",
         "Ha a légzésed figyelése kellemetlen, nyugodtan lépj tovább, és figyelj inkább a környezetedre."
-      ],
-      "cue": "Helyezkedj el kényelmesen."
+      ]
     },
     {
       "id": "ground-yourself",
       "title": "Kapcsolódj a jelenhez",
       "paragraphs": [
+        "**Érezd a talpad alatt a talajt, vagy azt, ahogyan a szék megtartja a testedet.**",
         "Nézz körül. Figyelj meg néhány tárgyat, színt vagy hangot magad körül."
-      ],
-      "cue": "Érezd a talpad alatt a talajt, vagy azt, ahogyan a szék megtartja a testedet."
+      ]
     },
     {
       "id": "allow-the-feeling",
       "title": "Engedd meg magadnak az érzést",
       "paragraphs": [
+        "**Mondd ki magadban: „Most féltékeny vagyok. Ez fáj, és nehéz megélnem.”**",
         "Szabad így érezned. Nem kell szégyellned magad miatta, és egyelőre az okát sem kell megértened."
-      ],
-      "cue": "Mondd ki magadban: „Most féltékeny vagyok. Ez fáj, és nehéz megélnem.”"
+      ]
     },
     {
       "id": "take-your-time",
@@ -54,29 +54,29 @@
       "id": "care-for-yourself",
       "title": "Gondoskodj magadról",
       "paragraphs": [
+        "**Gondold át, mi esne most jól a testednek.**",
         "Igyál egy pohár vizet, sétálj egyet, zuhanyozz le, hallgass zenét, vagy burkolózz be egy takaróba.",
         "Ha van olyan megnyugtató szokásod vagy rituáléd, amely korábban már segített, most is előveheted."
-      ],
-      "cue": "Gondold át, mi esne most jól a testednek."
+      ]
     },
     {
       "id": "seek-support",
       "title": "Kérj támogatást, ha jólesne",
       "paragraphs": [
+        "**Felhívhatsz valakit, akiben megbízol.**",
         "Akár annyit is mondhatsz neki: „Most nagyon féltékeny vagyok, és jólesne egy kis társaság.”",
         "Nem szükséges rögtön megoldást keresnetek."
-      ],
-      "cue": "Felhívhatsz valakit, akiben megbízol."
+      ]
     },
     {
       "id": "check-in",
       "title": "Figyeld meg, hogyan vagy most",
       "paragraphs": [
         "Csökkent valamennyire az érzés intenzitása? Könnyebb lélegezned? Tudsz már másra is figyelni?",
-        "Ha még mindig nagyon erős a féltékenység, adj magadnak több időt. Ismételd meg azt, ami jólesett, vagy tedd félre egy időre ezt az oldalt."
+        "Ha még mindig nagyon erős a féltékenység, adj magadnak több időt. Ismételd meg azt, ami jólesett, vagy tedd félre egy időre ezt az oldalt.",
+        "**Akkor folytasd az önismereti gyakorlatokat, amikor már elég nyugodtnak érzed magad ahhoz, hogy kíváncsisággal tudj a saját érzéseid felé fordulni.**"
       ],
-      "closingNote": "Ehhez nem kell teljesen elmúlnia a féltékenységnek. Most az is elegendő, ha egy kicsit könnyebb együtt lenned vele.",
-      "guidance": "Akkor folytasd az önismereti gyakorlatokat, amikor már elég nyugodtnak érzed magad ahhoz, hogy kíváncsisággal tudj a saját érzéseid felé fordulni."
+      "closingNote": "Ehhez nem kell teljesen elmúlnia a féltékenységnek. Most az is elegendő, ha egy kicsit könnyebb együtt lenned vele."
     }
   ]
 }

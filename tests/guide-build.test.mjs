@@ -31,7 +31,7 @@ test('inline formatting escapes HTML and preserves line breaks within existing b
 });
 
 test('resource filters start with all and list each category once in resource order', async () => {
-  const resources = JSON.parse(await read('content/resources.json'));
+  const resources = JSON.parse(await read('content/resources/resources.json'));
   const page = await read('dist/resources/index.html');
   const filters = [...page.matchAll(/data-resource-filter="([^"]*)" aria-pressed="(true|false)"/g)];
   assert.deepEqual(filters.map(([, category, pressed]) => [unescape(category), pressed]), [
@@ -193,10 +193,10 @@ test('the guide renders an icon and semantic type for each card family', async (
 
 test('understanding topics render one fully linked recommendation per category', async () => {
   const page = await read('dist/understanding/index.html');
-  const config = JSON.parse(await read('content/understanding-recommendations.json'));
+  const config = JSON.parse(await read('content/understanding/understanding-recommendations.json'));
   const exercises = await read('dist/exercises/index.html');
   const resources = await read('dist/resources/index.html');
-  const copy = JSON.parse(await read('content/site-copy.json'));
+  const copy = JSON.parse(await read('content/shared-site-content.json'));
   const groups = [
     ['resources', copy.relatedResource, 'resources', resources],
     ['support', copy.relatedSupport, 'exercises', exercises],
@@ -245,7 +245,7 @@ test('every exercise separates internal topics from external resources', async (
   assert.match(selfCompassion, /Kapcsolódó forrás/);
   assert.match(selfCompassion, /href="..\/understanding\/#shame-and-jealousy"/);
   assert.match(selfCompassion, /href="..\/understanding\/#self-awareness-and-pain"/);
-  const exercises = JSON.parse(await read('content/exercises.json'));
+  const exercises = JSON.parse(await read('content/exercises/exercises.json'));
   for (const { id } of exercises) {
     const start = page.indexOf(`id="${id}">`);
     assert.ok(start >= 0, id);
@@ -258,7 +258,7 @@ test('every exercise separates internal topics from external resources', async (
 
 test('the self-knowledge chapter renders every question group as an answerable reflection card', async () => {
   const page = await read('dist/exercises/index.html');
-  const groups = JSON.parse(await read('content/questions.json'));
+  const groups = JSON.parse(await read('content/reflection/questions.json'));
   assert.match(page, /class="reflection-grid"/);
   assert.match(page, /assets\/js\/reflection-cards\.js/);
   assert.equal([...page.matchAll(/data-reflection-answer=/g)].length,
@@ -291,7 +291,7 @@ test('all written answer fields on the guide pages have sample placeholders', as
 
 test('all written exercises expose answer fields and saving', async () => {
   const page = await read('dist/exercises/index.html');
-  const exercises = JSON.parse(await read('content/exercises.json'));
+  const exercises = JSON.parse(await read('content/exercises/exercises.json'));
   for (const { id, fields, examples } of exercises) {
     if (id === 'sort-feeling-and-reaction') continue;
     assert.ok(fields.length > 0, id);
@@ -356,7 +356,7 @@ test('the exercise tabs precede the title and each panel has an introduction', a
 test('the common scenarios tab has a description and five expandable scenarios', async () => {
   const exercises = await read('dist/exercises/index.html');
   const personal = await read('dist/when-i-am-jealous/index.html');
-  const copy = JSON.parse(await read('content/pages/05-exercises.json'));
+  const copy = JSON.parse(await read('content/exercises/page.json'));
   assert.match(exercises, /aria-controls="scenario-support">Kapaszkodók<\/button>/);
   const panel = exercises.match(/<section id="scenario-support">([\s\S]*?)<\/section>/);
   assert.ok(panel);
@@ -369,7 +369,7 @@ test('the common scenarios tab has a description and five expandable scenarios',
 
 test('the Poliamor kapaszkodók exercise tab renders all six scenarios and their lists', async () => {
   const exercises = await read('dist/exercises/index.html');
-  const copy = JSON.parse(await read('content/pages/05-exercises.json'));
+  const copy = JSON.parse(await read('content/exercises/page.json'));
   assert.match(exercises, /aria-controls="polyamory-support">Poliamor kapaszkodók<\/button>/);
   const panel = exercises.match(/<section id="polyamory-support">([\s\S]*?)<\/section>/);
   assert.ok(panel);
@@ -385,7 +385,7 @@ test('the Poliamor kapaszkodók exercise tab renders all six scenarios and their
 
 test('all six partner guide steps have a paired reflection card registered on their page', async () => {
   const page = await read('dist/when-partner-is-jealous/index.html');
-  const copy = JSON.parse(await read('content/pages/04-partner-guide.json'));
+  const copy = JSON.parse(await read('content/partner-guide/page.json'));
   const { catalog } = JSON.parse(page.match(/<script type="application\/json" id="reflection-titles">([^<]+)<\/script>/)[1]);
   const pairs = [...page.matchAll(/<li><div><h3>([^<]+)<\/h3>[\s\S]*?<\/div>\s*<details class="reflection-card" data-card-type="reflection" id="(partner-step-\d+)" data-step="(\d+)" open>([\s\S]*?)<\/details>\s*<\/li>/g)];
   assert.equal(pairs.length, 6);
@@ -407,7 +407,7 @@ test('all six partner guide steps have a paired reflection card registered on th
 test('emotional first aid includes all configured steps and a no-script continuation', async () => {
   const page = await read('dist/when-i-am-jealous/index.html');
   const homepage = await read('dist/index.html');
-  const { steps } = JSON.parse(await read('content/emotional-first-aid.json'));
+  const { steps } = JSON.parse(await read('content/personal-guide/emotional-first-aid.json'));
 
   assert.equal(steps.length, 7);
   assert.match(homepage, /href="\.\/when-i-am-jealous\/#quick-support"/);
@@ -418,8 +418,10 @@ test('emotional first aid includes all configured steps and a no-script continua
   const renderedSteps = [...page.matchAll(/<section class="first-aid-step" id="first-aid-([^"]+)">([\s\S]*?)<\/section>/g)];
   assert.deepEqual(renderedSteps.map(([, id]) => id), steps.map(({ id }) => id));
   for (const [index, [, , markup]] of renderedSteps.entries()) {
-    const { title, cue, paragraphs } = steps[index];
-    for (const text of [title, ...paragraphs]) assert.ok(markup.includes(text));
-    if (cue) assert.ok(markup.includes(`<strong>${cue}</strong>`));
+    const { title, paragraphs, closingNote } = steps[index];
+    assert.ok(markup.includes(title));
+    const expectedParagraphs = closingNote ? [...paragraphs, closingNote] : paragraphs;
+    const renderedParagraphs = [...markup.matchAll(/<p>(.*?)<\/p>/g)].map(([, text]) => text);
+    assert.deepEqual(renderedParagraphs, expectedParagraphs.map(renderInlineMarkdown));
   }
 });

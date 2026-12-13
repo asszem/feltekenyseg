@@ -22,14 +22,12 @@ export function renderFirstAid({ title, introduction, labels, steps }) {
         ${steps.map(() => '<span></span>').join('')}
       </div>
       <div class="first-aid-steps">
-      ${steps.map(({ id, title, cue, paragraphs: body, guidance, closingNote }, index) => `
+      ${steps.map(({ id, title, paragraphs: body, closingNote }, index) => `
       <section class="first-aid-step" id="first-aid-${id}">
         <h3 tabindex="-1">${escape(title)}</h3>
         ${index === 0 ? '<div class="first-aid-breath" aria-hidden="true" hidden></div>' : ''}
-        ${cue ? `<p><strong>${escape(cue)}</strong></p>` : ''}
         ${paragraphs(body)}
-        ${index === steps.length - 1 ? `<p><strong>${escape(guidance)}</strong></p>
-        <div class="first-aid-check-in">
+        ${index === steps.length - 1 ? `<div class="first-aid-check-in">
           <h4>${label('checkIn')}</h4>
           <p>${renderInlineMarkdown(closingNote)}</p>
           <button class="first-aid-restart" type="button" hidden>${label('restart')}</button>

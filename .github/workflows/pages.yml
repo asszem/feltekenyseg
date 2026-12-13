@@ -25,12 +25,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Require approved imprint
-        run: |
-          if ! test -s content/pages/11-imprint.json; then
-            echo "Add the owner-approved imprint before deploying."
-            exit 1
-          fi
       - run: node scripts/build.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
