@@ -34,7 +34,7 @@
   --page-width: 75rem;
   --header-width: 85rem;
   --reading-width: 68ch;
-  --header-offset: 0px;
+  --header-offset: 4rem;
 }
 
 :root {

@@ -47,7 +47,8 @@ main p > a, main .related-links > li > a { font-weight: 650; }
 }
 
 .site-header {
-  position: relative;
+  position: sticky;
+  inset-block-start: 0;
   z-index: 1;
   background: var(--surface);
   border-block-end: 1px solid var(--border);
@@ -495,7 +496,6 @@ button:hover { background: var(--raised); }
 
 @media (min-width: 88rem) {
   :root { --header-offset: 6rem; }
-  .site-header { position: sticky; inset-block-start: 0; }
   .header-inner {
     width: min(100% - 2 * var(--space), var(--header-width));
   }
