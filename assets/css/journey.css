@@ -12,7 +12,7 @@
 
 :root::view-transition-group(site-header) {
   z-index: 1;
-  background-color: var(--surface);
+  background-color: var(--header-surface, var(--surface));
 }
 
 .hero-overview { margin-block-end: var(--card-space); }

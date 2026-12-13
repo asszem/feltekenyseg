@@ -86,7 +86,7 @@ export function clearAnswers() {
   }
 }
 
-export function observeAnswers(update, reset) {
+export function observeAnswers(update, reset, signal) {
   let lastReset = loadReset();
   function checkReset() {
     const currentReset = loadReset();
@@ -96,15 +96,15 @@ export function observeAnswers(update, reset) {
   window.addEventListener('reflection-answers-change', () => {
     checkReset();
     update();
-  });
+  }, { signal });
   window.addEventListener('pageshow', () => {
     checkReset();
     update();
-  });
+  }, { signal });
   window.addEventListener('storage', ({ key }) => {
     if (key === null || key === resetKey) checkReset();
     if (key === null || key === resetKey || key.startsWith(prefix)) update();
-  });
+  }, { signal });
 }
 
 function loadReset() {

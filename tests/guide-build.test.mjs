@@ -7,6 +7,25 @@ const root = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
 const steps = JSON.parse(await read('content/journey.json'));
 
+test('home and chapter headers render all four theme choices and load the selector', async () => {
+  for (const [path, assetsPrefix] of [['dist/index.html', './'], ['dist/understanding/index.html', '../']]) {
+    const page = await read(path);
+    const [, attributes, picker] = page.match(/<details class="theme-picker"([^>]*)>([\s\S]*?)<\/details>/) ?? [];
+    assert.ok(picker, path);
+    assert.doesNotMatch(attributes, /\bhidden\b/, path);
+    assert.match(picker, /<summary aria-label="Színtéma">/);
+    const options = [...picker.matchAll(/data-theme-option="([^"]*)" aria-pressed="(true|false)"/g)];
+    assert.deepEqual(options.map(([, theme, pressed]) => [theme, pressed]), [
+      ['green', 'true'],
+      ['sand', 'false'],
+      ['sky', 'false'],
+      ['lavender', 'false'],
+    ]);
+    assert.ok(page.includes(`href="${assetsPrefix}assets/css/header.css"`), path);
+    assert.ok(page.includes(`src="${assetsPrefix}assets/js/theme-picker.js"`), path);
+  }
+});
+
 test('the understanding chapter renders its topics in the intended order', async () => {
   const page = await read('dist/understanding/index.html');
   const headings = [...page.matchAll(/<article\b[^>]*data-card-type="information"[^>]*><h2><span[^>]*><\/span>([^<]+)<\/h2>/g)];
@@ -73,6 +92,27 @@ test('the guide starts at the first chapter and advances through each configured
     assert.equal(header.includes(`href="#${id}" aria-current="page"`), showInMenu !== false, id);
     assert.ok(page.includes(`class="chapter-next" href="${destination}"`), id);
     if (next) assert.match(page, /class="chapter-next"[^>]*><span>Következő<\/span>/, id);
+  }
+});
+
+test('standalone guide pages expose consistent routes and assets for in-place navigation', async () => {
+  const homepage = await read('dist/index.html');
+  const extractRoutes = (page) => JSON.parse(page.match(/id="site-routes">([^<]+)<\/script>/)[1]);
+  const routes = extractRoutes(homepage);
+  assert.ok(['', 'exercises/', 'my-answers/', 'qr-code/'].every((route) => routes.includes(route)));
+  assert.ok(steps.every(({ id }) => routes.includes(id + '/')));
+  assert.equal(new Set(routes).size, routes.length);
+
+  for (const route of routes) {
+    const page = await read(`dist/${route}index.html`);
+    assert.deepEqual(extractRoutes(page), routes);
+    assert.match(page, /<main id="main" tabindex="-1">/);
+    assert.match(page, /<footer id="site-footer"/);
+    const assets = [...page.matchAll(/data-page-(?:module|style) (?:src|href)="([^"]+)"/g)];
+    for (const [, asset] of assets) {
+      assert.match(asset, /^\.\.\/assets\/(?:js|css)\//);
+      assert.ok(await read(`dist/${route}${asset}`), asset);
+    }
   }
 });
 

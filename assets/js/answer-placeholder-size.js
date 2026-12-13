@@ -9,6 +9,8 @@ export function fitAnswerPlaceholder(field) {
   wrapper.append(field);
 }
 
-for (const field of document.querySelectorAll('.answer-field textarea[placeholder]')) {
-  fitAnswerPlaceholder(field);
+export function init() {
+  for (const field of document.querySelectorAll('.answer-field textarea[placeholder]')) {
+    fitAnswerPlaceholder(field);
+  }
 }

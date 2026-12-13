@@ -1,5 +1,6 @@
 {
   "privacy.heading-1": "Adatvédelem",
   "privacy.paragraph-1": "A mentett gyakorlatválaszokat ez a böngésző tárolja. Az oldal ezeket nem küldi el szerverre. A még nem mentett válaszok bezáráskor vagy frissítéskor elveszhetnek. A másolás a vágólapra helyezi a kitöltött válaszokat. Az eszközöd beállításaitól függően a szöveg a vágólap előzményeiben vagy a szinkronizált eszközeiden is megjelenhet.",
-  "privacy.paragraph-2": "Az önismereti kártyák válaszait ez a böngésző tárolja. Az oldal ezeket nem küldi el szerverre. Más, aki ugyanezt a böngészőprofilt használja, hozzáférhet. Egy választ a mező kiürítésével törölhetsz. Az összes önismereti választ a Válaszaim menüből vagy a webhelyadatok eltávolításával törölheted."
+  "privacy.paragraph-2": "Az önismereti kártyák válaszait ez a böngésző tárolja. Az oldal ezeket nem küldi el szerverre. Más, aki ugyanezt a böngészőprofilt használja, hozzáférhet. Egy választ a mező kiürítésével törölhetsz. Az összes önismereti választ a Válaszaim menüből vagy a webhelyadatok eltávolításával törölheted.",
+  "privacy.themePreference": "A kiválasztott színtémát ez a böngésző jegyzi meg."
 }

@@ -18,16 +18,26 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./assets/images/favicon.png" type="image/png" sizes="32x32">
   <link rel="preload" href="./assets/images/header-logo.webp" as="image" fetchpriority="high">
+  <script>
+    try {
+      const theme = localStorage.getItem('feltekenyseg-theme');
+      if (theme) document.documentElement.dataset.theme = theme;
+    } catch {
+      // The default theme works without browser storage.
+    }
+  </script>
   <link rel="stylesheet" href="./assets/css/reset.css">
   <link rel="stylesheet" href="./assets/css/variables.css">
   <link rel="stylesheet" href="./assets/css/main.css">
+  <link rel="stylesheet" href="./assets/css/header.css">
+  <noscript><style>.theme-picker { display: none; }</style></noscript>
   <link rel="stylesheet" href="./assets/css/journey.css">
   <link rel="expect" href="#site-footer" blocking="render">
   <link rel="stylesheet" href="./assets/css/my-answers.css">
   <!-- qr-page-styles -->
+  <!-- site-routes -->
   <!-- site-copy -->
   <!-- reflection-titles -->
-  <script type="module" src="./assets/js/my-answers.js"></script>
   <script type="module" src="./assets/js/sample-answers.js"></script>
   <link rel="stylesheet" href="./assets/css/card-types.css">
   <!-- exercise-script -->
@@ -37,6 +47,7 @@
   <!-- reflection-assets -->
   <!-- sorting-assets -->
   <script type="module" src="./assets/js/navigation.js"></script>
+  <script type="module" src="./assets/js/theme-picker.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">{{skipLink}}</a>
@@ -50,11 +61,31 @@
         <span class="site-mark" aria-hidden="true"></span>
       </a>
       <nav class="desktop-nav" aria-label="{{mainNavigation}}"><!-- journey-menu --></nav>
-      <details class="mobile-nav">
+      <details class="mobile-nav" name="header-dropdown">
         <summary>{{menu}}</summary>
         <nav aria-label="{{mainNavigation}}"><!-- journey-menu --></nav>
       </details>
       <a id="my-answers-link" href="#my-answers"><span class="answers-link-label">{{myAnswers}}</span> <span id="feltekenyseg-answer-count" class="answers-badge" hidden></span></a>
+      <details class="theme-picker" name="header-dropdown">
+        <summary aria-label="{{themeSelector}}">
+          <span class="theme-swatch" aria-hidden="true"></span>
+          <span class="theme-picker-label">{{themeSelector}}</span>
+        </summary>
+        <div class="theme-menu">
+          <button type="button" class="theme-option" data-theme-option="green" aria-pressed="true">
+            <span class="theme-swatch" data-theme="green" aria-hidden="true"></span>{{themeGreen}}
+          </button>
+          <button type="button" class="theme-option" data-theme-option="sand" aria-pressed="false">
+            <span class="theme-swatch" data-theme="sand" aria-hidden="true"></span>{{themeSand}}
+          </button>
+          <button type="button" class="theme-option" data-theme-option="sky" aria-pressed="false">
+            <span class="theme-swatch" data-theme="sky" aria-hidden="true"></span>{{themeSky}}
+          </button>
+          <button type="button" class="theme-option" data-theme-option="lavender" aria-pressed="false">
+            <span class="theme-swatch" data-theme="lavender" aria-hidden="true"></span>{{themeLavender}}
+          </button>
+        </div>
+      </details>
       <script>
         {
           const badge = document.getElementById('feltekenyseg-answer-count');

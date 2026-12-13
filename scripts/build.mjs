@@ -170,6 +170,7 @@ if (ids.size !== steps.length || steps.length === 0 || steps.some(({ id, label }
 }
 const journey = renderJourney(steps, copy);
 const chapterExportPages = new Set(['understanding', 'when-i-am-jealous', 'when-partner-is-jealous']);
+const siteRoutes = JSON.stringify(pages.map(({ id }) => route(id)));
 
 function renderPage(page) {
   const prefix = page.id === home ? './' : '../';
@@ -204,31 +205,32 @@ function renderPage(page) {
       return escape(value);
     })
     .replaceAll('"./assets/', `"${prefix}assets/`)
+    .replace('<!-- site-routes -->', `<script type="application/json" id="site-routes">${siteRoutes}</script>`)
     .replace('<!-- qr-page-styles -->', page.id === 'qr-code' ?
-      `<link rel="stylesheet" href="${prefix}assets/css/qr-code.css">` : '')
+      `<link rel="stylesheet" data-page-style href="${prefix}assets/css/qr-code.css">` : '')
     .replace('<!-- exercise-script -->', page.id === 'exercises' ?
-      `<script type="module" src="${prefix}assets/js/exercises.js"></script>` : '')
+      `<script type="module" data-page-module src="${prefix}assets/js/exercises.js"></script>` : '')
     .replace('<!-- resource-script -->', page.id === 'resources' ?
-      `<script type="module" src="${prefix}assets/js/resource-filters.js"></script>` : '')
+      `<script type="module" data-page-module src="${prefix}assets/js/resource-filters.js"></script>` : '')
     .replace('<!-- chapter-export-script -->', hasChapterExport ?
-      `<script type="module" src="${prefix}assets/js/chapter-export.js"></script>` : '')
+      `<script type="module" data-page-module src="${prefix}assets/js/chapter-export.js"></script>` : '')
     .replace('<!-- first-aid-assets -->', page.id === 'when-i-am-jealous' ?
-      `<link rel="stylesheet" href="${prefix}assets/css/emotional-first-aid.css">
-  <script type="module" src="${prefix}assets/js/emotional-first-aid.js"></script>` : '')
+      `<link rel="stylesheet" data-page-style href="${prefix}assets/css/emotional-first-aid.css">
+  <script type="module" data-page-module src="${prefix}assets/js/emotional-first-aid.js"></script>` : '')
     .replace('<!-- reflection-assets -->', () => {
       const hasReflection = page.section.includes('data-reflection-answer=');
       const styles = hasReflection || page.id === 'exercises'
-        ? `<link rel="stylesheet" href="${prefix}assets/css/reflection-cards.css">` : '';
+        ? `<link rel="stylesheet" data-page-style href="${prefix}assets/css/reflection-cards.css">` : '';
       return hasReflection ? `${styles}
-  <script type="module" src="${prefix}assets/js/reflection-cards.js"></script>` : styles;
+  <script type="module" data-page-module src="${prefix}assets/js/reflection-cards.js"></script>` : styles;
     })
     .replace('<!-- reflection-titles -->', () =>
       `<script type="application/json" id="reflection-titles">${reflectionTitleData}</script>`)
     .replace('<!-- site-copy -->', () =>
       `<script type="application/json" id="site-copy">${siteCopyData}</script>`)
     .replace('<!-- sorting-assets -->', page.section.includes('class="sorting-exercise"') ?
-      `<link rel="stylesheet" href="${prefix}assets/css/sorting-exercise.css">
-  <script type="module" src="${prefix}assets/js/sorting-exercise.js"></script>` : '')
+      `<link rel="stylesheet" data-page-style href="${prefix}assets/css/sorting-exercise.css">
+  <script type="module" data-page-module src="${prefix}assets/js/sorting-exercise.js"></script>` : '')
     .replace('<!-- sections -->', () => pageContent)
     .replace(/href="#([a-z0-9-]+)"/g, (original, anchor) => {
       if (!anchorPages.has(anchor)) throw new Error(`Unknown anchor: ${anchor}`);

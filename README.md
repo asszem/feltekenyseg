@@ -71,9 +71,16 @@ for the guide build regression checks.
 `content/journey.json` sets the chapter order and labels for the menus,
 homepage start link, and previous/next links. Set `showInMenu` to `false` to omit a chapter from the header menu while keeping it in the guide sequence. The build rejects duplicate or unknown
 chapter IDs and empty labels. Keep existing section IDs stable for bookmarks.
+Browsers with the Navigation API keep the header mounted during internal page
+navigation. Each route also remains a standalone HTML page for direct links,
+reloads, and browsers without the API.
 The `exercises/` page includes the self-knowledge questions and shared
 relationship practices. The previous `reflection/` and `together/` URLs
 redirect to their sections on that page.
+
+The header's Színtéma menu previews each palette on hover or keyboard focus.
+Activate a choice to save it in this browser across chapters. Theme colors live
+in `assets/css/variables.css` and theme names in `content/shared-site-content.json`.
 
 Writing exercises can be saved once every writing field has an answer. Saved
 exercise answers are stored in the browser and appear in the exercise tab of

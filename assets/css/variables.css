@@ -1,4 +1,4 @@
-:root {
+:root, .theme-swatch[data-theme] {
   color-scheme: dark;
   --bg: #101512;
   --surface: #171f1b;
@@ -15,6 +15,151 @@
   --warning-surface: #29231a;
   --danger: #f0a5a5;
   --danger-surface: #2a1e20;
+  --sage-card: #20342b;
+  --sage-edge: #719f83;
+  --blue-card: #202f3c;
+  --blue-edge: #7d9eb8;
+  --technique-card: #174247;
+  --technique-edge: #80c4c0;
+  --plum-card: #372b3c;
+  --plum-edge: #ba95bc;
+  --polyamory-card: #392725;
+  --polyamory-edge: #c78872;
+  --chapter-card: #1c1c19;
+  --chapter-card-hover: #20201d;
+  --chapter-edge: #57423d;
+  --chapter-tint: #9e3b24;
+  --chapter-highlight: #ffb4a3;
+  --chapter-label: #ffe2d5;
+  --resource-card: #352e21;
+  --resource-edge: #d3b476;
+  --placeholder-ink: #939c98;
+  --menu-shadow: rgb(0 0 0 / 35%);
+  --wordmark-filter: none;
+}
+
+:root[data-theme="sand"], .theme-swatch[data-theme="sand"] {
+  color-scheme: light;
+  --bg: #f5ede1;
+  --surface: #fff9f0;
+  --raised: #ecddcd;
+  --border: #cbb8a4;
+  --control-border: #8d7462;
+  --ink: #352b24;
+  --muted: #62564d;
+  --accent: #773c2c;
+  --accent-strong: #5f3126;
+  --accent-ink: #fff9f1;
+  --focus: #694284;
+  --warning: #744714;
+  --warning-surface: #f3e3c3;
+  --danger: #8e3640;
+  --danger-surface: #f4dddd;
+  --sage-card: #e8ebdf;
+  --sage-edge: #5f7658;
+  --blue-card: #e4eaed;
+  --blue-edge: #587281;
+  --technique-card: #e0ebe5;
+  --technique-edge: #4a7568;
+  --plum-card: #efe3e8;
+  --plum-edge: #895c78;
+  --polyamory-card: #f2e0d7;
+  --polyamory-edge: #965944;
+  --chapter-card: #faefe4;
+  --chapter-card-hover: #f3e3d5;
+  --chapter-edge: #ad826b;
+  --chapter-tint: #c79174;
+  --chapter-highlight: #875341;
+  --chapter-label: #773c2c;
+  --resource-card: #f3e8ce;
+  --resource-edge: #846b3d;
+  --placeholder-ink: #6d6055;
+  --menu-shadow: rgb(74 42 23 / 18%);
+  --wordmark-filter: brightness(.7);
+}
+
+:root[data-theme="sky"], .theme-swatch[data-theme="sky"] {
+  color-scheme: light;
+  --bg: #fff;
+  --surface: #f8fafc;
+  --raised: #edf3f7;
+  --border: #bdcbd9;
+  --control-border: #687e93;
+  --ink: #18222d;
+  --muted: #475563;
+  --accent: #125782;
+  --accent-strong: #0a3b5d;
+  --accent-ink: #fff;
+  --focus: #126b85;
+  --warning: #794910;
+  --warning-surface: #fff9eb;
+  --danger: #922f48;
+  --danger-surface: #fce8ee;
+  --sage-card: #fff;
+  --sage-edge: #4f7968;
+  --blue-card: #fff;
+  --blue-edge: #547a9c;
+  --technique-card: #f5f9fa;
+  --technique-edge: #457782;
+  --plum-card: #fff;
+  --plum-edge: #7a6491;
+  --polyamory-card: #fff;
+  --polyamory-edge: #a36363;
+  --chapter-card: #f6f9fc;
+  --chapter-card-hover: #edf4fa;
+  --chapter-edge: #859cb7;
+  --chapter-tint: #8baacb;
+  --chapter-highlight: #486f97;
+  --chapter-label: #30567d;
+  --resource-card: #fff;
+  --resource-edge: #806b41;
+  --placeholder-ink: #566a7e;
+  --menu-shadow: rgb(27 55 82 / 17%);
+  --wordmark-filter: brightness(.7);
+}
+
+:root[data-theme="lavender"], .theme-swatch[data-theme="lavender"] {
+  color-scheme: light;
+  --bg: #faf4fc;
+  --surface: #fdf9fe;
+  --header-surface: #efe3f6;
+  --raised: #f2eaf7;
+  --border: #ded2e5;
+  --control-border: #81698b;
+  --ink: #33243b;
+  --muted: #60506b;
+  --accent: #74387f;
+  --accent-strong: #4b2455;
+  --accent-ink: #fff8ff;
+  --focus: #365e67;
+  --warning: #764610;
+  --warning-surface: #fbf3e3;
+  --danger: #8d3452;
+  --danger-surface: #f7e2eb;
+  --sage-card: #f1f5ef;
+  --sage-edge: #5b775c;
+  --blue-card: #efebf9;
+  --blue-edge: #626f98;
+  --technique-card: #edf6f5;
+  --technique-edge: #487677;
+  --plum-card: #f1e4f7;
+  --plum-edge: #876099;
+  --polyamory-card: #f8e9f1;
+  --polyamory-edge: #9c617d;
+  --chapter-card: #faf2fc;
+  --chapter-card-hover: #eddef3;
+  --chapter-edge: #a788b4;
+  --chapter-tint: #bf96ce;
+  --chapter-highlight: #80518f;
+  --chapter-label: #65386f;
+  --resource-card: #faf4e9;
+  --resource-edge: #857145;
+  --placeholder-ink: #685772;
+  --menu-shadow: rgb(62 32 78 / 18%);
+  --wordmark-filter: brightness(.7);
+}
+
+:root {
   --font-body: "Segoe UI", "Adwaita Sans", system-ui, "Liberation Sans", Arial, sans-serif;
   --font-display: Georgia, Cambria, "Liberation Serif", "Times New Roman", serif;
   --body-size: 1rem;
@@ -35,31 +180,6 @@
   --header-width: 85rem;
   --reading-width: 68ch;
   --header-offset: 4rem;
-}
-
-:root {
-  --sage-card: #20342b;
-  --sage-edge: #719f83;
-  --blue-card: #202f3c;
-  --blue-edge: #7d9eb8;
-  --technique-card: #174247;
-  --technique-edge: #80c4c0;
-  --plum-card: #372b3c;
-  --plum-edge: #ba95bc;
-  --polyamory-card: #392725;
-  --polyamory-edge: #c78872;
-  --chapter-card: #1c1c19;
-  --chapter-card-hover: #20201d;
-  --chapter-edge: #57423d;
-  --chapter-tint: #9e3b24;
-  --chapter-highlight: #ffb4a3;
-  --chapter-label: #ffe2d5;
-}
-
-:root {
-  --resource-card: #352e21;
-  --resource-edge: #d3b476;
-  --placeholder-ink: #939c98;
   --button-target: 2rem;
 }
 
